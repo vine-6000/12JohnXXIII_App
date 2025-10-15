@@ -4,6 +4,7 @@ import 'package:device_preview/device_preview.dart';
 import 'package:flutter/services.dart';
 
 import 'package:_12johnxxiii/loginpage.dart';
+import 'package:_12johnxxiii/mainpage.dart';
 
 
 void main() async {
@@ -38,7 +39,7 @@ class MyApp extends StatelessWidget {
       darkTheme: ThemeData.dark(),
 
         routes: {
-        '/login': (context) => const Loginpage(),
+        '/Mainpage': (context) => const Mainpage(),
       },
     );
   }

@@ -88,7 +88,11 @@ class _LoginpageState extends State<Loginpage> {
                       SizedBox(height: 24),
                       ElevatedButton(
                         onPressed: () {
-                          // Handle login action
+                         Navigator.pushNamedAndRemoveUntil(
+                            context,
+                            '/Mainpage',
+                            (route) => false,
+                          );
                         },
                         child: Text('Login'),
                         style: ElevatedButton.styleFrom(
