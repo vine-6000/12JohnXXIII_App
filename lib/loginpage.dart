@@ -9,6 +9,8 @@ class Loginpage extends StatefulWidget {
 }
 
 class _LoginpageState extends State<Loginpage> {
+   bool isSeen = true;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -19,21 +21,19 @@ class _LoginpageState extends State<Loginpage> {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
+            AutoSizeText(
               'Welcome, fellow 12 John XXIII',
               style: TextStyle(
-                fontSize: 24,
+                fontSize: MediaQuery.of(context).size.width * 0.05,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
               ),
+              minFontSize: 20,
+              maxFontSize: 60,
             ),
             ConstrainedBox(
-              constraints: BoxConstraints(
-                
-                minHeight: 20,
-                maxHeight: 40,
-              ),
-              child: SizedBox(height: MediaQuery.of(context).size.width * 0.05),
+              constraints: BoxConstraints(minHeight: 20, maxHeight: 40),
+              child: SizedBox(height: MediaQuery.of(context).size.width * 0.07),
             ),
 
             ConstrainedBox(
@@ -70,12 +70,21 @@ class _LoginpageState extends State<Loginpage> {
                       ),
                       SizedBox(height: 16),
                       TextField(
-                        obscureText: true,
+                        obscureText: isSeen,
                         decoration: InputDecoration(
                           labelText: 'Password',
                           border: OutlineInputBorder(),
+                          suffixIcon: IconButton(
+                            onPressed: () {
+                              isSeen = !isSeen;
+                              setState(() {});
+                            },
+                            icon: Icon(
+                              isSeen ? Icons.visibility : Icons.visibility_off),
+                          ),
                         ),
                       ),
+
                       SizedBox(height: 24),
                       ElevatedButton(
                         onPressed: () {
@@ -83,10 +92,9 @@ class _LoginpageState extends State<Loginpage> {
                         },
                         child: Text('Login'),
                         style: ElevatedButton.styleFrom(
-                          minimumSize: Size(
-                            double.infinity,
-                            50,
-                          ), // Full width button
+                          minimumSize: Size(double.infinity, 50),
+
+                          // Full width button
                         ),
                       ),
                     ],
