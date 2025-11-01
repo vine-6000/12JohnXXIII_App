@@ -9,7 +9,7 @@ class Loginpage extends StatefulWidget {
 }
 
 class _LoginpageState extends State<Loginpage> {
-   bool isSeen = true;
+  bool isSeen = true;
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +80,8 @@ class _LoginpageState extends State<Loginpage> {
                               setState(() {});
                             },
                             icon: Icon(
-                              isSeen ? Icons.visibility : Icons.visibility_off),
+                              isSeen ? Icons.visibility : Icons.visibility_off,
+                            ),
                           ),
                         ),
                       ),
@@ -88,11 +89,21 @@ class _LoginpageState extends State<Loginpage> {
                       SizedBox(height: 24),
                       ElevatedButton(
                         onPressed: () {
-                         Navigator.pushNamedAndRemoveUntil(
-                            context,
-                            '/Mainpage',
-                            (route) => false,
-                          );
+                          final width = MediaQuery.of(context).size.width;
+
+                          if (width < 600) {
+                            Navigator.pushNamedAndRemoveUntil(
+                              context,
+                              '/PhoneHomepage',
+                              (route) => false,
+                            );
+                          } else if (width < 1024) {
+                            Navigator.pushNamedAndRemoveUntil(
+                              context,
+                              '/TabletHomepage',
+                              (route) => false,
+                            );
+                          }
                         },
                         child: Text('Login'),
                         style: ElevatedButton.styleFrom(

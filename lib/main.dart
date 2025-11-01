@@ -4,8 +4,13 @@ import 'package:device_preview/device_preview.dart';
 import 'package:flutter/services.dart';
 
 import 'package:_12johnxxiii/loginpage.dart';
-import 'package:_12johnxxiii/mainpage.dart';
+import 'package:_12johnxxiii/Phonelayout/PhoneHomepage.dart';
+import 'package:_12johnxxiii/Phonelayout/Leaderboards.dart';
 
+
+
+
+import 'package:_12johnxxiii/Tabletlayout/TabletHomepage.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,8 +43,13 @@ class MyApp extends StatelessWidget {
       theme: ThemeData.light(),
       darkTheme: ThemeData.dark(),
 
-        routes: {
-        '/Mainpage': (context) => const Mainpage(),
+      routes: {'/PhoneHomepage': (context) => const PhoneHomepage(),
+               '/Leaderboards': (context) => const Leaderboards(),
+
+
+
+
+               '/TabletHomepage': (context) => const TabletHomepage(),
       },
     );
   }
