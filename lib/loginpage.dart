@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:awesome_dialog/awesome_dialog.dart';
 
 class Loginpage extends StatefulWidget {
   const Loginpage({super.key});
@@ -10,6 +11,103 @@ class Loginpage extends StatefulWidget {
 
 class _LoginpageState extends State<Loginpage> {
   bool isSeen = true;
+
+  String? Username;
+  String Password = "12JOHNXXIII";
+
+  String? userImputName;
+  String? userImputPassword;
+
+  final TextEditingController getNameController = TextEditingController();
+  final TextEditingController getPasswordController = TextEditingController();
+
+  void Login() {
+    userImputName = getNameController.text;
+    userImputPassword = getPasswordController.text;
+
+    if (userImputPassword == Password) {
+      
+      Correctpass();
+
+
+      
+    } else {
+      Wrongpass();
+    }
+  }
+
+  void Correctpass() {
+    AwesomeDialog(
+      context: context,
+      dialogType: DialogType.success,
+      width: 400,
+      dismissOnTouchOutside: false,
+      headerAnimationLoop: false,
+      animType: AnimType.bottomSlide,
+      title: "WELCOME!",
+      titleTextStyle: TextStyle(
+        fontWeight: FontWeight.bold,
+        fontSize: 28,
+        color: Colors.green,
+      ),
+
+      desc: "Please note: This app is still under consctruction Thankyou!",
+      descTextStyle: TextStyle(
+        fontWeight: FontWeight.bold,
+        fontSize: 18,
+        color: Colors.green,
+      ),
+
+      borderSide: const BorderSide(color: Colors.green, width: 3),
+
+      btnOkText: "OK",
+      btnOkOnPress: () {
+        final width = MediaQuery.of(context).size.width;
+        if (width < 600) {
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            '/PhoneHomepage',
+            (route) => false,
+          );
+        } else if (width > 600) {
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            '/TabletHomepage',
+            (route) => false,
+          );
+        }
+      },
+    ).show();
+  }
+
+  void Wrongpass() {
+    AwesomeDialog(
+      context: context,
+      dialogType: DialogType.error,
+      width: 400,
+      dismissOnTouchOutside: false,
+      headerAnimationLoop: false,
+      animType: AnimType.bottomSlide,
+      title: "Wrong password!!!",
+      titleTextStyle: TextStyle(
+        fontWeight: FontWeight.bold,
+        fontSize: 28,
+        color: Colors.redAccent,
+      ),
+
+      desc: "Who ar u huhhh??",
+      descTextStyle: TextStyle(
+        fontWeight: FontWeight.bold,
+        fontSize: 18,
+        color: Colors.redAccent,
+      ),
+
+      borderSide: const BorderSide(color: Colors.redAccent, width: 3),
+
+      btnOkText: "OK",
+      btnOkOnPress: () {},
+    ).show();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +161,7 @@ class _LoginpageState extends State<Loginpage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       TextField(
+                        controller: getNameController,
                         decoration: InputDecoration(
                           labelText: 'Username',
                           border: OutlineInputBorder(),
@@ -71,6 +170,7 @@ class _LoginpageState extends State<Loginpage> {
                       SizedBox(height: 16),
                       TextField(
                         obscureText: isSeen,
+                        controller: getPasswordController,
                         decoration: InputDecoration(
                           labelText: 'Password',
                           border: OutlineInputBorder(),
@@ -89,21 +189,7 @@ class _LoginpageState extends State<Loginpage> {
                       SizedBox(height: 24),
                       ElevatedButton(
                         onPressed: () {
-                          final width = MediaQuery.of(context).size.width;
-
-                          if (width < 600) {
-                            Navigator.pushNamedAndRemoveUntil(
-                              context,
-                              '/PhoneHomepage',
-                              (route) => false,
-                            );
-                          } else if (width < 1024) {
-                            Navigator.pushNamedAndRemoveUntil(
-                              context,
-                              '/TabletHomepage',
-                              (route) => false,
-                            );
-                          }
+                          Login();
                         },
                         child: Text('Login'),
                         style: ElevatedButton.styleFrom(

@@ -1,3 +1,4 @@
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:device_preview/device_preview.dart';
@@ -6,9 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:_12johnxxiii/loginpage.dart';
 import 'package:_12johnxxiii/Phonelayout/PhoneHomepage.dart';
 import 'package:_12johnxxiii/Phonelayout/Leaderboards.dart';
-
-
-
+import 'package:_12johnxxiii/Phonelayout/Memberslist/TeachersList.dart';
+import 'package:_12johnxxiii/Phonelayout/MembersList/StudentsList.dart';
 
 import 'package:_12johnxxiii/Tabletlayout/TabletHomepage.dart';
 
@@ -43,13 +43,13 @@ class MyApp extends StatelessWidget {
       theme: ThemeData.light(),
       darkTheme: ThemeData.dark(),
 
-      routes: {'/PhoneHomepage': (context) => const PhoneHomepage(),
-               '/Leaderboards': (context) => const Leaderboards(),
+      routes: {
+        '/PhoneHomepage': (context) => const PhoneHomepage(),
+        '/Leaderboards': (context) => const Leaderboards(),
+        '/TeachersList': (context) => const TeachersList(),
+        '/StudentsList': (context) => const StudentsList(),
 
-
-
-
-               '/TabletHomepage': (context) => const TabletHomepage(),
+        '/TabletHomepage': (context) => const TabletHomepage(),
       },
     );
   }
