@@ -9,6 +9,7 @@ import 'package:_12johnxxiii/Phonelayout/PhoneHomepage.dart';
 import 'package:_12johnxxiii/Phonelayout/Leaderboards.dart';
 import 'package:_12johnxxiii/Phonelayout/Memberslist/TeachersList.dart';
 import 'package:_12johnxxiii/Phonelayout/MembersList/StudentsList.dart';
+import 'package:_12johnxxiii/Phonelayout/Timeline.dart';
 
 import 'package:_12johnxxiii/Tabletlayout/TabletHomepage.dart';
 
@@ -48,6 +49,7 @@ class MyApp extends StatelessWidget {
         '/Leaderboards': (context) => const Leaderboards(),
         '/TeachersList': (context) => const TeachersList(),
         '/StudentsList': (context) => const StudentsList(),
+        '/Timeline': (context) => const Timeline(),
 
         '/TabletHomepage': (context) => const TabletHomepage(),
       },

@@ -26,11 +26,7 @@ class _LoginpageState extends State<Loginpage> {
     userImputPassword = getPasswordController.text;
 
     if (userImputPassword == Password) {
-      
       Correctpass();
-
-
-      
     } else {
       Wrongpass();
     }
@@ -51,7 +47,7 @@ class _LoginpageState extends State<Loginpage> {
         color: Colors.green,
       ),
 
-      desc: "Please note: This app is still under consctruction Thankyou!",
+      desc: "Please note: This app is still under construction Thankyou!",
       descTextStyle: TextStyle(
         fontWeight: FontWeight.bold,
         fontSize: 18,
@@ -202,6 +198,26 @@ class _LoginpageState extends State<Loginpage> {
                   ),
                 ),
               ),
+            ),
+            SizedBox(height: 24, width: 100),
+            ElevatedButton(
+              onPressed: () {
+                final width = MediaQuery.of(context).size.width;
+                if (width < 600) {
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    '/PhoneHomepage',
+                    (route) => false,
+                  );
+                } else if (width > 600) {
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    '/TabletHomepage',
+                    (route) => false,
+                  );
+                }
+              },
+              child: Text('Developer Pass'),
             ),
           ],
         ),

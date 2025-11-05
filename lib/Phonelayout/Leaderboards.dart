@@ -68,7 +68,6 @@ class _LeaderboardsState extends State<Leaderboards> {
   // !Put your sorting or other setup code here
   @override
   void initState() {
-    
     super.initState();
 
     // Sort members by AmoutOfPictures in descending order
@@ -81,7 +80,7 @@ class _LeaderboardsState extends State<Leaderboards> {
     for (i; i > 0; i--) {
       members[i - 1].CurrentPlace = i;
     }
-  
+
     print(members.length);
   }
 
@@ -103,6 +102,7 @@ class _LeaderboardsState extends State<Leaderboards> {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+            PoppinsStyle("T O P   3   S U B M I T T E R S", Colors.amberAccent),
             //for the top 3
             ConstrainedBox(
               constraints: BoxConstraints(
@@ -133,11 +133,6 @@ class _LeaderboardsState extends State<Leaderboards> {
                   crossAxisAlignment: CrossAxisAlignment.center,
 
                   children: [
-                    DefaultTextSizes(
-                      "T O P   3   M E M B E R S",
-                      Colors.amberAccent,
-                    ),
-
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -149,10 +144,18 @@ class _LeaderboardsState extends State<Leaderboards> {
                             CircleAvatar(
                               radius: 35,
                               backgroundColor: Colors.yellow,
-                              child: Text(''),
+                              child: CircleAvatar(
+                                radius: 32,
+                                backgroundColor: Colors.white,
+                                child: Text(''),
+                              ),
                             ),
                             SizedBox(height: 8),
-                            Text(members[1].FullName),
+                            RomanText(
+                              members[1].FullName,
+                              Colors.yellow,
+                            ),
+                            Text("Rank: " + members[1].CurrentPlace.toString()),
                             Text(
                               members[1].AmoutOfPictures.toString() + ' Pics',
                             ),
@@ -168,10 +171,18 @@ class _LeaderboardsState extends State<Leaderboards> {
                             CircleAvatar(
                               radius: 40,
                               backgroundColor: Colors.amber,
-                              child: Text(''),
+                              child: CircleAvatar(
+                                radius: 37,
+                                backgroundColor: Colors.white,
+                                child: Text(''),
+                              ),
                             ),
                             SizedBox(height: 8),
-                            Text(members[0].FullName),
+                            RomanText(
+                              members[0].FullName,
+                              Colors.amber,
+                            ),
+                            Text("Rank: " + members[0].CurrentPlace.toString()),
                             Text(
                               members[0].AmoutOfPictures.toString() + ' Pics',
                             ),
@@ -187,10 +198,19 @@ class _LeaderboardsState extends State<Leaderboards> {
                             CircleAvatar(
                               radius: 30,
                               backgroundColor: Colors.brown,
-                              child: Text(''),
+                              child: CircleAvatar(
+                                radius: 27,
+                                backgroundColor: Colors.white,
+                                child: Text(''),
+                              ),
                             ),
                             SizedBox(height: 8),
-                            Text(members[2].FullName),
+
+                            RomanText(
+                              members[2].FullName,
+                              Colors.brown,
+                            ),
+                            Text("Rank: " + members[2].CurrentPlace.toString()),
                             Text(
                               members[2].AmoutOfPictures.toString() + ' Pics',
                             ),
@@ -260,48 +280,4 @@ class _LeaderboardsState extends State<Leaderboards> {
       ),
     );
   }
-
-  // void explain() {
-  //   AwesomeDialog(
-  //     context: context,
-  //     dialogType: DialogType.success,
-  //     width: 400,
-  //     dismissOnTouchOutside: false,
-  //     headerAnimationLoop: false,
-  //     animType: AnimType.bottomSlide,
-  //     title: "WELCOME!",
-  //     titleTextStyle: TextStyle(
-  //       fontWeight: FontWeight.bold,
-  //       fontSize: 28,
-  //       color: Colors.green,
-  //     ),
-
-  //     desc: "Please note: This app is still under consctruction Thankyou!",
-  //     descTextStyle: TextStyle(
-  //       fontWeight: FontWeight.bold,
-  //       fontSize: 18,
-  //       color: Colors.green,
-  //     ),
-
-  //     borderSide: const BorderSide(color: Colors.green, width: 3),
-
-  //     btnOkText: "OK",
-  //     btnOkOnPress: () {
-  //       final width = MediaQuery.of(context).size.width;
-  //       if (width < 600) {
-  //         Navigator.pushNamedAndRemoveUntil(
-  //           context,
-  //           '/PhoneHomepage',
-  //           (route) => false,
-  //         );
-  //       } else if (width > 600) {
-  //         Navigator.pushNamedAndRemoveUntil(
-  //           context,
-  //           '/TabletHomepage',
-  //           (route) => false,
-  //         );
-  //       }
-  //     },
-  //   ).show();
-  // }
 }

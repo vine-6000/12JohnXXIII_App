@@ -1,3 +1,4 @@
+import 'package:_12johnxxiii/Phonelayout/Timeline.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:auto_size_text/auto_size_text.dart';
@@ -60,7 +61,8 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
                       CustomBox(
                         icon: Icons.timeline_outlined,
                         color: Colors.red,
-                        label: "",
+                        label: "TIME LINE PRESSED",
+                        route: "/Timeline",
                       ),
                       SizedBox(width: MediaQuery.of(context).size.width * 0.03),
 
@@ -73,7 +75,10 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
 
                       SizedBox(width: MediaQuery.of(context).size.width * 0.03),
 
-                      CustomBox(icon: Icons.power_off_outlined, color: Colors.red),
+                      CustomBox(
+                        icon: Icons.power_off_outlined,
+                        color: Colors.red,
+                      ),
                       SizedBox(width: MediaQuery.of(context).size.width * 0.03),
 
                       CustomBox(icon: Icons.construction, color: Colors.red),
@@ -92,32 +97,51 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
 
             SizedBox(height: MediaQuery.of(context).size.width * 0.07),
 
-         
-
             Column(
-                  children: [
-                   CircleAvatar(
-                      minRadius: 120,
-                      maxRadius: 140,
-                      
-                      backgroundColor: Colors.amberAccent,
+              children: [
 
-                      child: CircleAvatar(
-                        minRadius: 115,
-                        maxRadius: 135,
-                        // radius: 50,
-                        backgroundColor: Colors.white,
-                      ),
+
+                ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minWidth: 250,
+                    maxWidth: 350,
+                    minHeight: 250,
+                    maxHeight: 350,
+                  )
+                  ,
+                  child: Container(
+
+                    
+                    width: MediaQuery.of(context).size.width * 0.70,
+                    height: MediaQuery.of(context).size.width * 0.70,
+                  
+                       
+                       decoration: BoxDecoration(
+                       shape: BoxShape.circle,
+                       color: Colors.amberAccent,
+                        ),
+                       
+                  
+                    child: LayoutBuilder(
+                      builder:
+                          (BuildContext context, BoxConstraints constraints) {
+                            double Circle_Radius =
+                                constraints.maxWidth * 0.95 / 2;
+                  
+                            return Center(
+                              child: CircleAvatar(
+                                radius: Circle_Radius,
+                                backgroundColor: Colors.white,
+                              ),
+                            );
+                          },
                     ),
-                    SizedBox(height: MediaQuery.of(context).size.width * 0.06),
-                    DefaultTextSizes(
-                      "Our beloved Pope John Paul XXIII ",
-                      Colors.black,
-                    ),
-                  ],
+                  ),
                 ),
-              
-            
+                SizedBox(height: MediaQuery.of(context).size.width * 0.06),
+                DefaultTextSizes("Our beloved Pope John XXIII ", Colors.black),
+              ],
+            ),
           ],
         ),
       ),
@@ -198,11 +222,10 @@ class CustomBox extends StatelessWidget {
           color: color,
           child: LayoutBuilder(
             builder: (context, constraints) {
-              return Icon(
-                icon,
-                size: MediaQuery.of(context).size.width * 0.1,
-                color: Colors.white,
-              );
+              double parentWidth = constraints.maxWidth;
+              double Iconsize = parentWidth * 0.6;
+
+              return Icon(icon, size: Iconsize, color: Colors.white);
             },
           ),
         ),
