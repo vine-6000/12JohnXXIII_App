@@ -72,7 +72,7 @@ class _TeachersListState extends State<TeachersList> {
           constraints: BoxConstraints(minHeight: 100, maxHeight: 600),
 
           child: Container(
-            // color: Colors.red,
+           // color: Colors.red,
             width: MediaQuery.of(context).size.width * 1.0,
             height: MediaQuery.of(context).size.height * 0.80,
             child: ListView.builder(
@@ -83,7 +83,7 @@ class _TeachersListState extends State<TeachersList> {
 
                 return Row(
                   children: [
-                    SizedBox(width: MediaQuery.of(context).size.width * 0.05),
+                   SizedBox(width: MediaQuery.of(context).size.width * 0.05),
                     SizedBox(
                       width: MediaQuery.of(context).size.width * 0.9,
                       child: Card(
@@ -135,6 +135,13 @@ class _TeachersListState extends State<TeachersList> {
                         ),
                       ),
                     ),
+                    // Put a gap after the last item (box)
+                    newindex == 10 ? SizedBox(width: MediaQuery.of(context).size.width * 0.05,) : SizedBox(
+                            width: 0,
+                          )
+                       
+                          
+                        
                   ],
                 );
               },
@@ -145,32 +152,4 @@ class _TeachersListState extends State<TeachersList> {
     );
   }
 
-  void Underconstruction() {
-    AwesomeDialog(
-      context: context,
-      dialogType: DialogType.warning,
-      width: 400,
-      dismissOnTouchOutside: false,
-      headerAnimationLoop: false,
-      animType: AnimType.bottomSlide,
-      title: "OOPS!",
-      titleTextStyle: TextStyle(
-        fontWeight: FontWeight.bold,
-        fontSize: 28,
-        color: Colors.orangeAccent,
-      ),
-
-      desc: "This section is still under construction. :(",
-      descTextStyle: TextStyle(
-        fontWeight: FontWeight.bold,
-        fontSize: 18,
-        color: Colors.orangeAccent,
-      ),
-
-      borderSide: const BorderSide(color: Colors.orangeAccent, width: 3),
-
-      btnOkText: "OK",
-      btnOkOnPress: () {},
-    ).show();
-  }
 }

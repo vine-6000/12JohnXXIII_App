@@ -14,10 +14,7 @@ class _StudentsListState extends State<StudentsList> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: 
-            DefaultTextSizes('12 John XXIII Members List', Colors.white),
-          
-        
+        title: DefaultTextSizes('12 John XXIII Members List', Colors.white),
 
         centerTitle: true,
         backgroundColor: Color.fromARGB(255, 95, 235, 191),
@@ -45,9 +42,7 @@ class _StudentsListState extends State<StudentsList> {
             IconButton(
               icon: const Icon(Icons.person, color: Colors.white),
               iconSize: MediaQuery.of(context).size.width * 0.095,
-              onPressed: () {
-               
-              },
+              onPressed: () {},
             ),
             const Spacer(),
             IconButton(
@@ -76,6 +71,7 @@ class _StudentsListState extends State<StudentsList> {
             height: MediaQuery.of(context).size.height * 0.80,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
+              //! This would be changes to the number of students
               itemCount: 33,
               itemBuilder: (context, index) {
                 int newindex = index + 1;
@@ -134,6 +130,12 @@ class _StudentsListState extends State<StudentsList> {
                         ),
                       ),
                     ),
+                    //! Put a gap after the last item (box)
+                    newindex == 33
+                        ? SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.05,
+                          )
+                        : SizedBox(width: 0),
                   ],
                 );
               },

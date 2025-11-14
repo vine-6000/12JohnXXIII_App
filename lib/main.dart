@@ -11,14 +11,22 @@ import 'package:_12johnxxiii/Phonelayout/Memberslist/TeachersList.dart';
 import 'package:_12johnxxiii/Phonelayout/MembersList/StudentsList.dart';
 import 'package:_12johnxxiii/Phonelayout/Timeline.dart';
 
+import 'package:_12johnxxiii/Phonelayout/Timeline(Dates)/ListOfMemories.dart';
+
 import 'package:_12johnxxiii/Tabletlayout/TabletHomepage.dart';
 
 void main() async {
+
+
+
+
   WidgetsFlutterBinding.ensureInitialized();
 
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown, // optional
+
+    
   ]);
 
   runApp(
@@ -49,7 +57,14 @@ class MyApp extends StatelessWidget {
         '/Leaderboards': (context) => const Leaderboards(),
         '/TeachersList': (context) => const TeachersList(),
         '/StudentsList': (context) => const StudentsList(),
+
         '/Timeline': (context) => const Timeline(),
+        '/ListOfMemories': (context) => const ListOfMemories(),
+
+
+
+
+
 
         '/TabletHomepage': (context) => const TabletHomepage(),
       },
