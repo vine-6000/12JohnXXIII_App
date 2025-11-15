@@ -12,6 +12,7 @@ import 'package:_12johnxxiii/Phonelayout/MembersList/StudentsList.dart';
 import 'Phonelayout/MembersList/AppandNavbar.dart';
 import 'package:_12johnxxiii/Phonelayout/Timeline.dart';
 import 'package:_12johnxxiii/Phonelayout/Customerservice.dart';
+import 'Phonelayout/LeftnavbarPages/ManageAccount.dart';
 
 import 'package:_12johnxxiii/Phonelayout/Timeline(Dates)/ListOfMemories.dart';
 
@@ -67,7 +68,7 @@ class MyApp extends StatelessWidget {
         '/ListOfMemories': (context) => const ListOfMemories(),
         '/Customerservice': (context) => const Customerservice(),
 
-
+         '/ManageAccount': (context) => const ManageAccount(),
 
         '/TabletHomepage': (context) => const TabletHomepage(),
       },

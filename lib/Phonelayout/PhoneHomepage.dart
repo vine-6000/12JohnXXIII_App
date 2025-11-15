@@ -16,6 +16,8 @@ class PhoneHomepage extends StatefulWidget {
 class _PhoneHomepageState extends State<PhoneHomepage> {
   @override
   Widget build(BuildContext context) {
+    double PHwidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
       backgroundColor: Colors.white,
 
@@ -25,6 +27,39 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
         centerTitle: true,
         backgroundColor: Colors.purple,
       ),
+      drawer: NavigationDrawer(
+        shadowColor: Colors.white,
+        backgroundColor: Colors.white,
+
+        children: [
+          SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(10, 30, 5, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Divider(color: Colors.black38),
+                  ListTile(
+                    leading: const Icon(Icons.settings),
+                    title: Text("Settings"),
+                    onTap: () {
+                      
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.account_box),
+                    title: Text("Manage Account"),
+                    onTap: () {
+                      Navigator.pushNamed(context, '/ManageAccount');
+                    },
+                  ),
+                
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
 
       body: SizedBox.expand(
         child: Column(
@@ -32,7 +67,7 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
           crossAxisAlignment: CrossAxisAlignment.center,
 
           children: [
-            SizedBox(height: MediaQuery.of(context).size.width * 0.07),
+            SizedBox(height: PHwidth * 0.07),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: ConstrainedBox(
@@ -49,14 +84,14 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      SizedBox(width: MediaQuery.of(context).size.width * 0.03),
+                      SizedBox(width: PHwidth * 0.03),
                       CustomBox(
                         icon: Icons.people_alt_outlined,
                         color: Colors.red,
                         label: "BUTTON FOR STUDNETS INFO PRESSED",
                         route: "/AppandNavbar",
                       ),
-                      SizedBox(width: MediaQuery.of(context).size.width * 0.03),
+                      SizedBox(width: PHwidth * 0.03),
 
                       CustomBox(
                         icon: Icons.timeline_outlined,
@@ -64,7 +99,7 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
                         label: "TIME LINE PRESSED",
                         route: "/Timeline",
                       ),
-                      SizedBox(width: MediaQuery.of(context).size.width * 0.03),
+                      SizedBox(width: PHwidth * 0.03),
 
                       CustomBox(
                         icon: Icons.leaderboard,
@@ -73,64 +108,59 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
                         route: "/Leaderboards",
                       ),
 
-                      SizedBox(width: MediaQuery.of(context).size.width * 0.03),
+                      SizedBox(width: PHwidth * 0.03),
 
                       CustomBox(
                         icon: Icons.power_off_outlined,
                         color: Colors.red,
                       ),
-                      SizedBox(width: MediaQuery.of(context).size.width * 0.03),
+                      SizedBox(width: PHwidth * 0.03),
 
                       CustomBox(icon: Icons.construction, color: Colors.red),
-                      SizedBox(width: MediaQuery.of(context).size.width * 0.03),
+                      SizedBox(width: PHwidth * 0.03),
 
                       CustomBox(icon: Icons.work, color: Colors.red),
-                      SizedBox(width: MediaQuery.of(context).size.width * 0.03),
+                      SizedBox(width: PHwidth * 0.03),
 
-                      CustomBox(icon: Icons.contact_support, color: Colors.red,
+                      CustomBox(
+                        icon: Icons.contact_support,
+                        color: Colors.red,
                         label: "CUSTOMERSERVICE PRESSED",
                         route: "/Customerservice",
                       ),
-                      SizedBox(width: MediaQuery.of(context).size.width * 0.03),
+                      SizedBox(width: PHwidth * 0.03),
                     ],
                   ),
                 ),
               ),
             ),
 
-            SizedBox(height: MediaQuery.of(context).size.width * 0.07),
+            SizedBox(height: PHwidth * 0.07),
 
             Column(
               children: [
-
-
                 ConstrainedBox(
                   constraints: const BoxConstraints(
                     minWidth: 250,
                     maxWidth: 350,
                     minHeight: 250,
                     maxHeight: 350,
-                  )
-                  ,
+                  ),
                   child: Container(
+                    width: PHwidth * 0.70,
+                    height: PHwidth * 0.70,
 
-                    
-                    width: MediaQuery.of(context).size.width * 0.70,
-                    height: MediaQuery.of(context).size.width * 0.70,
-                  
-                       
-                       decoration: BoxDecoration(
-                       shape: BoxShape.circle,
-                       color: Colors.amberAccent,
-                        ),
-                       
-                  
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.amberAccent,
+                    ),
+
                     child: LayoutBuilder(
                       builder:
                           (BuildContext context, BoxConstraints constraints) {
                             double Circle_Radius =
                                 constraints.maxWidth * 0.95 / 2;
-                  
+
                             return Center(
                               child: CircleAvatar(
                                 radius: Circle_Radius,
@@ -141,7 +171,7 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
                     ),
                   ),
                 ),
-                SizedBox(height: MediaQuery.of(context).size.width * 0.06),
+                SizedBox(height: PHwidth * 0.06),
                 DefaultTextSizes("Our beloved Pope John XXIII ", Colors.black),
               ],
             ),
