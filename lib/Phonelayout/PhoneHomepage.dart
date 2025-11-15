@@ -54,7 +54,7 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
                         icon: Icons.people_alt_outlined,
                         color: Colors.red,
                         label: "BUTTON FOR STUDNETS INFO PRESSED",
-                        route: "/TeachersList",
+                        route: "/AppandNavbar",
                       ),
                       SizedBox(width: MediaQuery.of(context).size.width * 0.03),
 
@@ -87,7 +87,10 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
                       CustomBox(icon: Icons.work, color: Colors.red),
                       SizedBox(width: MediaQuery.of(context).size.width * 0.03),
 
-                      CustomBox(icon: Icons.contact_support, color: Colors.red),
+                      CustomBox(icon: Icons.contact_support, color: Colors.red,
+                        label: "CUSTOMERSERVICE PRESSED",
+                        route: "/Customerservice",
+                      ),
                       SizedBox(width: MediaQuery.of(context).size.width * 0.03),
                     ],
                   ),

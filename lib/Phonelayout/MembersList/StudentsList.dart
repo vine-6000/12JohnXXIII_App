@@ -13,54 +13,7 @@ class _StudentsListState extends State<StudentsList> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: DefaultTextSizes('12 John XXIII Members List', Colors.white),
-
-        centerTitle: true,
-        backgroundColor: Color.fromARGB(255, 95, 235, 191),
-        // shadowColor: Colors.green,
-      ),
-      bottomNavigationBar: Container(
-        height: 80,
-        color: Color.fromARGB(255, 95, 235, 191),
-
-        child: Row(
-          children: [
-            SizedBox(width: MediaQuery.of(context).size.width * 0.05),
-            IconButton(
-              icon: const Icon(Icons.school_rounded, color: Colors.blueGrey),
-              iconSize: MediaQuery.of(context).size.width * 0.105,
-              onPressed: () {
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  '/TeachersList',
-                  (route) => false,
-                );
-              },
-            ),
-            const Spacer(),
-            IconButton(
-              icon: const Icon(Icons.person, color: Colors.white),
-              iconSize: MediaQuery.of(context).size.width * 0.095,
-              onPressed: () {},
-            ),
-            const Spacer(),
-            IconButton(
-              icon: const Icon(Icons.home, color: Colors.blueGrey),
-              iconSize: MediaQuery.of(context).size.width * 0.095,
-              onPressed: () {
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  '/PhoneHomepage',
-                  (route) => false,
-                );
-              },
-            ),
-            SizedBox(width: MediaQuery.of(context).size.width * 0.05),
-          ],
-        ),
-      ),
-
+    
       body: Center(
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: 100, maxHeight: 600),
@@ -144,34 +97,5 @@ class _StudentsListState extends State<StudentsList> {
         ),
       ),
     );
-  }
-
-  void Underconstruction() {
-    AwesomeDialog(
-      context: context,
-      dialogType: DialogType.warning,
-      width: 400,
-      dismissOnTouchOutside: false,
-      headerAnimationLoop: false,
-      animType: AnimType.bottomSlide,
-      title: "OOPS!",
-      titleTextStyle: TextStyle(
-        fontWeight: FontWeight.bold,
-        fontSize: 28,
-        color: Colors.orangeAccent,
-      ),
-
-      desc: "This section is still under construction. :(",
-      descTextStyle: TextStyle(
-        fontWeight: FontWeight.bold,
-        fontSize: 18,
-        color: Colors.orangeAccent,
-      ),
-
-      borderSide: const BorderSide(color: Colors.orangeAccent, width: 3),
-
-      btnOkText: "OK",
-      btnOkOnPress: () {},
-    ).show();
   }
 }

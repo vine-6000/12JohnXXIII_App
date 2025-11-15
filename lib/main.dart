@@ -9,11 +9,14 @@ import 'package:_12johnxxiii/Phonelayout/PhoneHomepage.dart';
 import 'package:_12johnxxiii/Phonelayout/Leaderboards.dart';
 import 'package:_12johnxxiii/Phonelayout/Memberslist/TeachersList.dart';
 import 'package:_12johnxxiii/Phonelayout/MembersList/StudentsList.dart';
+import 'Phonelayout/MembersList/AppandNavbar.dart';
 import 'package:_12johnxxiii/Phonelayout/Timeline.dart';
+import 'package:_12johnxxiii/Phonelayout/Customerservice.dart';
 
 import 'package:_12johnxxiii/Phonelayout/Timeline(Dates)/ListOfMemories.dart';
 
 import 'package:_12johnxxiii/Tabletlayout/TabletHomepage.dart';
+
 
 void main() async {
 
@@ -55,14 +58,14 @@ class MyApp extends StatelessWidget {
       routes: {
         '/PhoneHomepage': (context) => const PhoneHomepage(),
         '/Leaderboards': (context) => const Leaderboards(),
+
+        '/AppandNavbar': (context) => const AppandNavbar(),
         '/TeachersList': (context) => const TeachersList(),
         '/StudentsList': (context) => const StudentsList(),
 
         '/Timeline': (context) => const Timeline(),
         '/ListOfMemories': (context) => const ListOfMemories(),
-
-
-
+        '/Customerservice': (context) => const Customerservice(),
 
 
 

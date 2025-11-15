@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:awesome_dialog/awesome_dialog.dart';
+
 import 'package:_12johnxxiii/Constants.dart';
+
 
 class TeachersList extends StatefulWidget {
   const TeachersList({super.key});
@@ -10,69 +11,25 @@ class TeachersList extends StatefulWidget {
 }
 
 class _TeachersListState extends State<TeachersList> {
+  int selectedindexofuser = 0;
+
+  void navigation(int index) {
+    selectedindexofuser = index;
+
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: DefaultTextSizes('12 John XXIII Members List', Colors.white),
-
-        centerTitle: true,
-        backgroundColor: Color.fromARGB(255, 95, 235, 191),
-        // shadowColor: Colors.green,
-      ),
-      bottomNavigationBar: Container(
-        height: 80,
-        color: Color.fromARGB(255, 95, 235, 191),
-
-        child: Row(
-          children: [
-            SizedBox(width: MediaQuery.of(context).size.width * 0.05),
-            IconButton(
-              icon: const Icon(Icons.school_rounded, color: Colors.white),
-              iconSize: MediaQuery.of(context).size.width * 0.105,
-              onPressed: () {
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  '',
-                  (route) => false,
-                );
-              },
-            ),
-            const Spacer(),
-            IconButton(
-              icon: const Icon(Icons.person, color: Colors.blueGrey),
-              iconSize: MediaQuery.of(context).size.width * 0.095,
-              onPressed: () {
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  '/StudentsList',
-                  (route) => false,
-                );
-              },
-            ),
-            const Spacer(),
-            IconButton(
-              icon: const Icon(Icons.home, color: Colors.blueGrey),
-              iconSize: MediaQuery.of(context).size.width * 0.095,
-              onPressed: () {
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  '/PhoneHomepage',
-                  (route) => false,
-                );
-              },
-            ),
-            SizedBox(width: MediaQuery.of(context).size.width * 0.05),
-          ],
-        ),
-      ),
+ 
 
       body: Center(
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: 100, maxHeight: 600),
 
           child: Container(
-           // color: Colors.red,
+            // color: Colors.red,
             width: MediaQuery.of(context).size.width * 1.0,
             height: MediaQuery.of(context).size.height * 0.80,
             child: ListView.builder(
@@ -83,7 +40,7 @@ class _TeachersListState extends State<TeachersList> {
 
                 return Row(
                   children: [
-                   SizedBox(width: MediaQuery.of(context).size.width * 0.05),
+                    SizedBox(width: MediaQuery.of(context).size.width * 0.05),
                     SizedBox(
                       width: MediaQuery.of(context).size.width * 0.9,
                       child: Card(
@@ -136,12 +93,11 @@ class _TeachersListState extends State<TeachersList> {
                       ),
                     ),
                     // Put a gap after the last item (box)
-                    newindex == 10 ? SizedBox(width: MediaQuery.of(context).size.width * 0.05,) : SizedBox(
-                            width: 0,
+                    newindex == 10
+                        ? SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.05,
                           )
-                       
-                          
-                        
+                        : SizedBox(width: 0),
                   ],
                 );
               },
@@ -151,5 +107,4 @@ class _TeachersListState extends State<TeachersList> {
       ),
     );
   }
-
 }

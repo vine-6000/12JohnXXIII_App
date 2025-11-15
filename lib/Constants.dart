@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:timeline_tile/timeline_tile.dart';
+import 'package:awesome_dialog/awesome_dialog.dart';
 
 
 //This cn be called and be used in any file as long as there is a directory
@@ -280,3 +281,108 @@ class _MyTimeLineState extends State<MyTimeLine> {
     );
   }
 }
+
+void showComplete(
+  String title,
+  String message,
+  BuildContext context,
+  String routeName,
+) {
+  AwesomeDialog(
+    context: context,
+    dialogType: DialogType.success,
+    width: 400,
+    dismissOnTouchOutside: false,
+    headerAnimationLoop: false,
+    animType: AnimType.bottomSlide,
+    title: title,
+    titleTextStyle: TextStyle(
+      fontWeight: FontWeight.bold,
+      fontSize: 28,
+      color: Colors.green,
+    ),
+    desc: message,
+    descTextStyle: TextStyle(
+      fontWeight: FontWeight.bold,
+      fontSize: 18,
+      color: Colors.green,
+    ),
+    borderSide: const BorderSide(color: Colors.green, width: 3),
+    btnOkText: "OK",
+    btnOkOnPress: () {
+      final width = MediaQuery.of(context).size.width;
+      if (width < 600) {
+        Navigator.pushNamed(context, routeName);
+      } else if (width > 600) {
+        Navigator.pushNamed(context, routeName);
+      }
+    },
+  ).show();
+}
+
+void showError(String message, BuildContext context, String routeName) {
+  AwesomeDialog(
+    context: context,
+    dialogType: DialogType.error,
+    width: 400,
+    dismissOnTouchOutside: false,
+    headerAnimationLoop: false,
+    animType: AnimType.bottomSlide,
+    title: "Error",
+    titleTextStyle: TextStyle(
+      fontWeight: FontWeight.bold,
+      fontSize: 28,
+      color: Colors.redAccent,
+    ),
+    desc: message,
+    descTextStyle: TextStyle(
+      fontWeight: FontWeight.bold,
+      fontSize: 18,
+      color: Colors.redAccent,
+    ),
+    borderSide: const BorderSide(color: Colors.redAccent, width: 3),
+    btnOkText: "OK",
+    btnOkOnPress: () {
+      final width = MediaQuery.of(context).size.width;
+      if (width < 600) {
+        Navigator.pushNamed(context, routeName);
+      } else if (width > 600) {
+        Navigator.pushNamed(context, routeName);
+      }
+    },
+  ).show();
+}
+
+void showwarning(String message, BuildContext context, String routeName) {
+  AwesomeDialog(
+    context: context,
+    dialogType: DialogType.warning,
+    width: 400,
+    dismissOnTouchOutside: false,
+    headerAnimationLoop: false,
+    animType: AnimType.bottomSlide,
+    title: "Warning!",
+    titleTextStyle: TextStyle(
+      fontWeight: FontWeight.bold,
+      fontSize: 28,
+      color: Colors.orangeAccent,
+    ),
+    desc: message,
+    descTextStyle: TextStyle(
+      fontWeight: FontWeight.bold,
+      fontSize: 18,
+      color: Colors.orangeAccent,
+    ),
+    borderSide: const BorderSide(color: Colors.orangeAccent, width: 3),
+    btnOkText: "OK",
+    btnOkOnPress: () {
+      final width = MediaQuery.of(context).size.width;
+      if (width < 600) {
+        Navigator.pushNamed(context, routeName);
+      } else if (width > 600) {
+        Navigator.pushNamed(context, routeName);
+      }
+    },
+  ).show();
+}
+
