@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:_12johnxxiii/Constants.dart';
 
+import 'TeachersList.dart';
+import 'StudentsList.dart';
 
 
 
@@ -63,13 +65,10 @@ class _AppandNavbarState extends State<AppandNavbar> {
         ],
       ),
 
-      body: 
+    // this logic wont work for more than 2 pages :)
+      body: selectedindexofuser == 0? TeachersList() : StudentsList()
 
-      Center(child: Text("The 2 pages Go here", style: TextStyle(
-        fontSize: 20,
-        fontWeight: FontWeight.bold
-      )
-      ,))
+     
     );
   }
 }
