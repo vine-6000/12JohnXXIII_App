@@ -1,7 +1,6 @@
-import 'package:_12johnxxiii/Phonelayout/Timeline.dart';
+
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:auto_size_text/auto_size_text.dart';
+
 import 'package:awesome_dialog/awesome_dialog.dart';
 
 import 'package:_12johnxxiii/Constants.dart';
@@ -40,8 +39,10 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
                 children: [
                   Divider(color: Colors.black38),
                   ListTile(
-                    leading: const Icon(Icons.settings),
-                    title: Text("Settings"),
+                    leading: const Icon(Icons.settings, color: Colors.grey,),
+                    title: Text("Settings (Underconstruction)", style: TextStyle(
+                      color: Colors.grey
+                    ),),
                     onTap: () {
                       
                     },
@@ -51,6 +52,25 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
                     title: Text("Manage Account"),
                     onTap: () {
                       Navigator.pushNamed(context, '/ManageAccount');
+                    },
+                  ),
+                       Divider(color: Colors.black38),
+                  ListTile(
+                    leading: const Icon(Icons.phone_android,),
+                    title: Text("About App", style: TextStyle(
+                     
+                    ),),
+                    onTap: () {
+                        Navigator.pushNamed(context, '/AboutPhone');
+                    },
+                  ),
+                  ListTile(
+                    leading: Icon(Icons.update),
+                    title: Text("Current Update",
+                      
+                    ),
+                    onTap: () {
+                       Navigator.pushNamed(context, '/CurrentUpdate');
                     },
                   ),
                 

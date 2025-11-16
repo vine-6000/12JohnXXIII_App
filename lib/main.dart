@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:device_preview/device_preview.dart';
@@ -10,27 +9,21 @@ import 'package:_12johnxxiii/Phonelayout/Leaderboards.dart';
 import 'package:_12johnxxiii/Phonelayout/Memberslist/TeachersList.dart';
 import 'package:_12johnxxiii/Phonelayout/MembersList/StudentsList.dart';
 import 'Phonelayout/MembersList/AppandNavbar.dart';
-import 'package:_12johnxxiii/Phonelayout/Timeline.dart';
+import 'package:_12johnxxiii/Phonelayout/Timeline(Dates)/Timeline.dart';
 import 'package:_12johnxxiii/Phonelayout/Customerservice.dart';
 import 'Phonelayout/LeftnavbarPages/ManageAccount.dart';
-
+import "Phonelayout/LeftnavbarPages/AboutPhone.dart";
 import 'package:_12johnxxiii/Phonelayout/Timeline(Dates)/ListOfMemories.dart';
+import 'Phonelayout/LeftnavbarPages/CurrentUpdate.dart';
 
 import 'package:_12johnxxiii/Tabletlayout/TabletHomepage.dart';
 
-
 void main() async {
-
-
-
-
   WidgetsFlutterBinding.ensureInitialized();
 
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown, // optional
-
-    
   ]);
 
   runApp(
@@ -68,7 +61,9 @@ class MyApp extends StatelessWidget {
         '/ListOfMemories': (context) => const ListOfMemories(),
         '/Customerservice': (context) => const Customerservice(),
 
-         '/ManageAccount': (context) => const ManageAccount(),
+        '/ManageAccount': (context) => const ManageAccount(),
+        '/AboutPhone': (context) => const AboutPhone(),
+        '/CurrentUpdate': (context) => const CurrentUpdate(),
 
         '/TabletHomepage': (context) => const TabletHomepage(),
       },

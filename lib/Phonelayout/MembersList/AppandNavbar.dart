@@ -28,7 +28,8 @@ class _AppandNavbarState extends State<AppandNavbar> {
     return Scaffold(
       appBar: AppBar(
       backgroundColor: Color.fromARGB(255, 95, 235, 191),
-      title: DefaultTextSizes('12 John XXIII Members List', Colors.white),
+      title: DefaultTextSizes(
+          selectedindexofuser == 0? "12 John XXIII Teachers": "12 John XXIII Students", Colors.white),
       leading: IconButton(
         icon: const Icon(Icons.arrow_back, color: Colors.white),
         onPressed: () {

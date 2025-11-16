@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:_12johnxxiii/Constants.dart';
-import 'package:_12johnxxiii/Constants.dart';
+
 
 class ManageAccount extends StatefulWidget {
   const ManageAccount({super.key});
@@ -37,12 +37,13 @@ class _ManageAccountState extends State<ManageAccount> {
                   color: Colors.amberAccent,
                   border: Border.all(
                     color: Colors.black87,
-                    width: PHwidth*0.02
+                    width: PHwidth*0.015
                   )
                 ),
               ),
               SizedBox(height: PHwidth*0.055,),
               PoppinsStyle("Username goes here", Colors.black87)
+
             ],
           ),
         ),
