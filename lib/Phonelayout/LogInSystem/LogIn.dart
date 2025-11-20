@@ -1,36 +1,20 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:awesome_dialog/awesome_dialog.dart';
 
-class Loginpage extends StatefulWidget {
-  const Loginpage({super.key});
+class LogIn extends StatefulWidget {
+  const LogIn({super.key});
 
   @override
-  State<Loginpage> createState() => _LoginpageState();
+  State<LogIn> createState() => _LoginpageState();
 }
 
-class _LoginpageState extends State<Loginpage> {
+class _LoginpageState extends State<LogIn> {
   bool isSeen = true;
-
-  String? Username;
-  String Password = "12JOHNXXIII";
-
-  String? userImputName;
-  String? userImputPassword;
 
   final TextEditingController getNameController = TextEditingController();
   final TextEditingController getPasswordController = TextEditingController();
-
-  void Login() {
-    userImputName = getNameController.text;
-    userImputPassword = getPasswordController.text;
-
-    if (userImputPassword == Password) {
-      Correctpass();
-    } else {
-      Wrongpass();
-    }
-  }
 
   void Correctpass() {
     AwesomeDialog(
@@ -182,16 +166,65 @@ class _LoginpageState extends State<Loginpage> {
                         ),
                       ),
 
-                      SizedBox(height: 24),
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.03,
+                      ),
                       ElevatedButton(
                         onPressed: () {
-                          Login();
+                          //          Login();
                         },
                         child: Text('Login'),
                         style: ElevatedButton.styleFrom(
                           minimumSize: Size(double.infinity, 50),
 
                           // Full width button
+                        ),
+                      ),
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.02,
+                      ),
+                      SelectableText.rich(
+                        TextSpan(
+                          text: 'Don\'t have an account? ',
+                          style: const TextStyle(color: Colors.black),
+                          children: [
+                            TextSpan(
+                              text: 'Sign up!',
+                              style: const TextStyle(
+                                color: Colors.blue,
+                                decoration: TextDecoration.underline,
+                              ),
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () async {
+                                  Navigator.pushNamed(context, '/SignUp');
+                                },
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.007,
+                      ),
+                      SelectableText.rich(
+                        TextSpan(
+                          text: 'Forgot password? ',
+                          style: const TextStyle(color: Colors.black),
+                          children: [
+                            TextSpan(
+                              text: 'Reset here!',
+                              style: const TextStyle(
+                                color: Colors.blue,
+                                decoration: TextDecoration.underline,
+                              ),
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () async {
+                                  Navigator.pushNamed(
+                                    context,
+                                    '/Forgotpassword',
+                                  );
+                                },
+                            ),
+                          ],
                         ),
                       ),
                     ],

@@ -15,24 +15,24 @@ class CurrentUpdate extends StatelessWidget {
     double PHwidth = MediaQuery.of(context).size.width;
     List<UpdateInfo> updateList = [
       UpdateInfo(
-        updateTitle: "update1 info",
-        updatedesc: "updated the update info page updated the update info pageupdated the update info pageupdated the update info pageupdated the update info page",
+        updateTitle: "Added a new DrawerNavigation",
+        updatedesc:
+            "Added the Drawernavigation button which can be seen a the top left part of the Home Page. The navigation has multiple navigations which include: Settings,Manage Acccount, About App, and Current Update",
       ),
       UpdateInfo(
-        updateTitle: "update2 info",
-        updatedesc: "updated the update info page",
+        updateTitle: "Manage Account",
+        updatedesc:
+            "Here you can see all the information you currently have on your logged in account, all of your infomration can be edited and changed",
       ),
       UpdateInfo(
-        updateTitle: "update3 info",
-        updatedesc: "updated the update info page",
+        updateTitle: "About Phone",
+        updatedesc:
+            "This page shows basic information about the current Application",
       ),
       UpdateInfo(
-        updateTitle: "update4 info",
-        updatedesc: "updated the update info page",
-      ),
-      UpdateInfo(
-        updateTitle: "update5 info",
-        updatedesc: "updated the update info page",
+        updateTitle: "Current Update",
+        updatedesc:
+            "Shows all new features that are added on this version of the Application",
       ),
     ];
     return Scaffold(
@@ -59,7 +59,7 @@ class CurrentUpdate extends StatelessWidget {
       body: SizedBox.expand(
         child: Center(
           child: Container(
-            padding: EdgeInsets.fromLTRB(PHwidth*0.06, 20, 20, 20),
+            padding: EdgeInsets.fromLTRB(PHwidth * 0.06, 20, 20, 20),
             width: MediaQuery.of(context).size.width * 0.80,
             height: MediaQuery.of(context).size.height * 0.80,
             decoration: BoxDecoration(
@@ -74,18 +74,23 @@ class CurrentUpdate extends StatelessWidget {
               ],
             ),
             child: ListView.builder(
-              itemCount: updateList.length, // Exclude top 3 members
+              itemCount: updateList.length,
               itemBuilder: (context, index) {
                 return ListTile(
-                  leading:
-                   Align(
-                    alignment: AlignmentGeometry.centerLeft,
-                     child: DefaultTextSizes(
-                      "${index + 1}",
-                      Colors.black,
-                                       ),
-                   ),
+                  leading: Container(
+                    width: PHwidth * 0.085,
 
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+
+                      border: Border.all(width: 2, color: Colors.black),
+                    ),
+
+                    child: Align(
+                      alignment: AlignmentDirectional.center,
+                      child: DefaultTextSizes("${index + 1}", Colors.black),
+                    ),
+                  ),
 
                   title: Text(updateList[index].updateTitle),
                   subtitle: Text(updateList[index].updatedesc),

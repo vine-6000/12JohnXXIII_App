@@ -6,10 +6,20 @@ class AboutPhone extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double PHwidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
       appBar: AppBar(
-       backgroundColor: Colors.cyan,
-        title: DefaultTextSizes('12 John XXIII Members List', Colors.white),
+        backgroundColor: Colors.cyan,
+        title: Padding(
+          padding: EdgeInsetsGeometry.fromLTRB(
+            PHwidth * 0.05,
+            0,
+            PHwidth * 0.05,
+            0,
+          ),
+          child: DefaultTextSizes('Current Update Info!', Colors.white),
+        ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () {

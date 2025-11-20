@@ -16,6 +16,10 @@ import "Phonelayout/LeftnavbarPages/AboutPhone.dart";
 import 'package:_12johnxxiii/Phonelayout/Timeline(Dates)/ListOfMemories.dart';
 import 'Phonelayout/LeftnavbarPages/CurrentUpdate.dart';
 
+import 'Phonelayout/LogInSystem/ForgotPassword.dart';
+import 'Phonelayout/LogInSystem/LogIn.dart';
+import 'Phonelayout/LogInSystem/SignUp.dart';
+
 import 'package:_12johnxxiii/Tabletlayout/TabletHomepage.dart';
 
 void main() async {
@@ -41,7 +45,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: const Loginpage(),
+      home: const LogIn(),
       debugShowCheckedModeBanner: false,
 
       locale: DevicePreview.locale(context),
@@ -66,6 +70,11 @@ class MyApp extends StatelessWidget {
         '/CurrentUpdate': (context) => const CurrentUpdate(),
 
         '/TabletHomepage': (context) => const TabletHomepage(),
+
+        
+        '/SignUp': (context) => const SignUp(),
+        '/Forgotpassword': (context) => const Forgotpassword(),
+        
       },
     );
   }
