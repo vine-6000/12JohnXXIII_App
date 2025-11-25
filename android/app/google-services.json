@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "295241439562",
+    "project_id": "johnusers-51a77",
+    "storage_bucket": "johnusers-51a77.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295241439562:android:0784ee387cb0281f0789b3",
+        "android_client_info": {
+          "package_name": "com.example.u_12johnxxiii"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBJVpD0UZ0vI8QnNH6zhFj-fbpKMSlYGKA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
