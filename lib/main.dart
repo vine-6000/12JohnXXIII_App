@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/services.dart';
 
-import 'package:_12johnxxiii/loginpage.dart';
+
 import 'package:_12johnxxiii/Phonelayout/PhoneHomepage.dart';
 import 'package:_12johnxxiii/Phonelayout/Leaderboards.dart';
 import 'package:_12johnxxiii/Phonelayout/Memberslist/TeachersList.dart';
@@ -18,9 +18,8 @@ import 'Phonelayout/LeftnavbarPages/CurrentUpdate.dart';
 
 import 'Phonelayout/LogInSystem/ForgotPassword.dart';
 import 'Phonelayout/LogInSystem/LogIn.dart';
-import 'Phonelayout/LogInSystem/SignUp.dart';
 
-import 'package:_12johnxxiii/Tabletlayout/TabletHomepage.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -69,10 +68,7 @@ class MyApp extends StatelessWidget {
         '/AboutPhone': (context) => const AboutPhone(),
         '/CurrentUpdate': (context) => const CurrentUpdate(),
 
-        '/TabletHomepage': (context) => const TabletHomepage(),
-
-        
-        '/SignUp': (context) => const SignUp(),
+     
         '/Forgotpassword': (context) => const Forgotpassword(),
         
       },

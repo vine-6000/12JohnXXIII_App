@@ -1,0 +1,77 @@
+[33mcommit faee32bd99b610ee5e7888866f060cb5d04eb494[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: Irvine <irvinemay7@gmail.com>
+Date:   Wed Nov 26 06:41:46 2025 +0800
+
+    For upgrade flutter
+
+[33mcommit 42485a777d55eef68d41277b76c15835f9b22029[m
+Author: Irvine <irvinemay7@gmail.com>
+Date:   Thu Nov 20 14:46:05 2025 +0800
+
+    added basis for log in system
+
+[33mcommit 7435061d8d13a8d79d82d04de87a43d6a9bc97a3[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mTopLeftNavBar[m[33m)[m
+Author: Irvine <irvinemay7@gmail.com>
+Date:   Sun Nov 16 09:01:10 2025 +0800
+
+    Created the Drawer navigation bar with progress on pages
+
+[33mcommit a19a4de7da3a096a4cfda5d69b33d9e58f1c8980[m
+Author: Irvine <irvinemay7@gmail.com>
+Date:   Sat Nov 15 17:33:58 2025 +0800
+
+    made the drawer navigation, started work on the Manage account section
+
+[33mcommit ab181974d01323646d14d800e07c7e5576be522c[m
+Author: Irvine <irvinemay7@gmail.com>
+Date:   Sat Nov 15 13:19:21 2025 +0800
+
+    Finished redesigning the Students list
+
+[33mcommit 4e767bfc689a2c1e53e029f2f64749d11f9dcee8[m
+Author: Irvine <irvinemay7@gmail.com>
+Date:   Sat Nov 15 13:16:15 2025 +0800
+
+    Redesigning the Memberslist, 1 page, will show the 2 seperade widgets (teachers list, and students list)
+
+[33mcommit c30e9e44382726ffb354dee581b13bfe9ef7e9f7[m
+Author: Irvine <irvinemay7@gmail.com>
+Date:   Fri Nov 14 09:19:14 2025 +0800
+
+    Update timeline and member list features
+
+[33mcommit 0295af3d5ab1d3566e7bae7818714c454644b1e4[m
+Author: Irvine <irvinemay7@gmail.com>
+Date:   Wed Nov 5 12:02:00 2025 +0800
+
+    Finally learned LayoutBuilder and used it for the Circle in Phonehomepage, next to fix is the circles in leaderboard and in profiles
+
+[33mcommit 2eb6b3c566c94ad979f816af962608501a9ea0fd[m
+Author: Irvine <irvinemay7@gmail.com>
+Date:   Mon Nov 3 14:59:16 2025 +0800
+
+    Added base for the List for Studnets and Tecahers Profile, Edited the main page and leaderboards design, Should improve it more in the future
+
+[33mcommit 6923e538bc0cb8a607b25d74ee31675b9f7f0864[m
+Author: Irvine <irvinemay7@gmail.com>
+Date:   Sat Nov 1 16:57:03 2025 +0800
+
+    reated leaderboardPage with fake leaderboard members, design nalang kulang pero the leaderboard is working
+
+[33mcommit a21eb22c4b96daf88e18bc0e02b80b5559ec5f83[m
+Author: Irvine <irvinemay7@gmail.com>
+Date:   Wed Oct 15 16:50:13 2025 +0800
+
+    Progress on the main page of the app
+
+[33mcommit b9b8a2c9ac1e9f097c9152576c1fc116ca8e94e6[m
+Author: Irvine <irvinemay7@gmail.com>
+Date:   Wed Oct 15 15:31:16 2025 +0800
+
+    Added on and off feature to the obscuretext
+
+[33mcommit 7d961047d92271c8495687c4f29eadfefc5e565d[m
+Author: Irvine <irvinemay7@gmail.com>
+Date:   Wed Oct 15 14:04:33 2025 +0800
+
+    Started working ong the login page, made the log in page fit for multiple screen sizes

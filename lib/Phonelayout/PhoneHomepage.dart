@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:awesome_dialog/awesome_dialog.dart';
@@ -24,7 +23,7 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
         title: DefaultTextSizes('H O M E    P A G E', Colors.white),
 
         centerTitle: true,
-        backgroundColor: Colors.purple,
+        backgroundColor: Colors.black26,
       ),
       drawer: NavigationDrawer(
         shadowColor: Colors.white,
@@ -39,13 +38,12 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
                 children: [
                   Divider(color: Colors.black38),
                   ListTile(
-                    leading: const Icon(Icons.settings, color: Colors.grey,),
-                    title: Text("Settings (Underconstruction)", style: TextStyle(
-                      color: Colors.grey
-                    ),),
-                    onTap: () {
-                      
-                    },
+                    leading: const Icon(Icons.settings, color: Colors.grey),
+                    title: Text(
+                      "Settings (Underconstruction)",
+                      style: TextStyle(color: Colors.grey),
+                    ),
+                    onTap: () {},
                   ),
                   ListTile(
                     leading: const Icon(Icons.account_box),
@@ -54,26 +52,21 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
                       Navigator.pushNamed(context, '/ManageAccount');
                     },
                   ),
-                       Divider(color: Colors.black38),
+                  Divider(color: Colors.black38),
                   ListTile(
-                    leading: const Icon(Icons.phone_android,),
-                    title: Text("About App", style: TextStyle(
-                     
-                    ),),
+                    leading: const Icon(Icons.phone_android),
+                    title: Text("About App", style: TextStyle()),
                     onTap: () {
-                        Navigator.pushNamed(context, '/AboutPhone');
+                      Navigator.pushNamed(context, '/AboutPhone');
                     },
                   ),
                   ListTile(
                     leading: Icon(Icons.update),
-                    title: Text("Current Update",
-                      
-                    ),
+                    title: Text("Current Update"),
                     onTap: () {
-                       Navigator.pushNamed(context, '/CurrentUpdate');
+                      Navigator.pushNamed(context, '/CurrentUpdate');
                     },
                   ),
-                
                 ],
               ),
             ),
@@ -82,126 +75,78 @@ class _PhoneHomepageState extends State<PhoneHomepage> {
       ),
 
       body: SizedBox.expand(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-
-          children: [
-            SizedBox(height: PHwidth * 0.07),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minWidth: 100,
-
-                  minHeight: 90,
-                  maxHeight: 200,
-                ),
-                child: Container(
-                  height: MediaQuery.of(context).size.height * 0.05,
-
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(height: 20,),
+                    SizedBox(
+                width: MediaQuery.of(context).size.width * 0.9,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      SizedBox(width: PHwidth * 0.03),
-                      CustomBox(
-                        icon: Icons.people_alt_outlined,
-                        color: Colors.red,
-                        label: "BUTTON FOR STUDNETS INFO PRESSED",
-                        route: "/AppandNavbar",
+                      Navigationbuttons(
+                        icon: Icons.favorite_outline,
+                        label: "Favourites",
                       ),
-                      SizedBox(width: PHwidth * 0.03),
-
-                      CustomBox(
-                        icon: Icons.timeline_outlined,
-                        color: Colors.red,
-                        label: "TIME LINE PRESSED",
-                        route: "/Timeline",
+                      SizedBox(width: 10),
+                      Navigationbuttons(icon: Icons.history, label: "History"),
+                      SizedBox(width: 10),
+                      Navigationbuttons(
+                        icon: Icons.person_add_alt_1,
+                        label: "Following",
                       ),
-                      SizedBox(width: PHwidth * 0.03),
-
-                      CustomBox(
-                        icon: Icons.leaderboard,
-                        color: Colors.red,
-                        label: "LEADER BOARD PRESSED",
-                        route: "/Leaderboards",
+                      SizedBox(width: 10),
+                      Navigationbuttons(
+                        icon: Icons.list_alt_outlined,
+                        label: "Notes/lists",
                       ),
-
-                      SizedBox(width: PHwidth * 0.03),
-
-                      CustomBox(
-                        icon: Icons.power_off_outlined,
-                        color: Colors.red,
-                      ),
-                      SizedBox(width: PHwidth * 0.03),
-
-                      CustomBox(icon: Icons.construction, color: Colors.red),
-                      SizedBox(width: PHwidth * 0.03),
-
-                      CustomBox(icon: Icons.work, color: Colors.red),
-                      SizedBox(width: PHwidth * 0.03),
-
-                      CustomBox(
-                        icon: Icons.contact_support,
-                        color: Colors.red,
-                        label: "CUSTOMERSERVICE PRESSED",
-                        route: "/Customerservice",
-                      ),
-                      SizedBox(width: PHwidth * 0.03),
+                      SizedBox(width: 10),
                     ],
                   ),
                 ),
               ),
-            ),
-
-            SizedBox(height: PHwidth * 0.07),
-
-            Column(
-              children: [
-                ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minWidth: 250,
-                    maxWidth: 350,
-                    minHeight: 250,
-                    maxHeight: 350,
-                  ),
-                  child: Container(
-                    width: PHwidth * 0.70,
-                    height: PHwidth * 0.70,
-
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.amberAccent,
-                    ),
-
-                    child: LayoutBuilder(
-                      builder:
-                          (BuildContext context, BoxConstraints constraints) {
-                            double Circle_Radius =
-                                constraints.maxWidth * 0.95 / 2;
-
-                            return Center(
-                              child: CircleAvatar(
-                                radius: Circle_Radius,
-                                backgroundColor: Colors.white,
-                              ),
-                            );
-                          },
-                    ),
-                  ),
-                ),
-                SizedBox(height: PHwidth * 0.06),
-                DefaultTextSizes("Our beloved Pope John XXIII ", Colors.black),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
       ),
+
       bottomNavigationBar: BottomAppBar(
         color: Colors.purple,
 
         child: DefaultTextSizes("You are in Phone layout", Colors.white),
+      ),
+    );
+  }
+}
+
+class Navigationbuttons extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  const Navigationbuttons({required this.icon, required this.label, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+       width: MediaQuery.of(context).size.width * 0.4,
+      height: MediaQuery.of(context).size.width * 0.12,
+
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.black12),
+        borderRadius: BorderRadius.all(Radius.circular(5)),
+      ),
+
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(icon, color: Colors.black54, size: 17),
+          const SizedBox(width: 7),
+          Text(label, style: TextStyle(color: Colors.black54, fontSize: 15)),
+        ],
       ),
     );
   }

@@ -180,30 +180,9 @@ class _LoginpageState extends State<LogIn> {
                           // Full width button
                         ),
                       ),
+                     
                       SizedBox(
-                        height: MediaQuery.of(context).size.height * 0.02,
-                      ),
-                      SelectableText.rich(
-                        TextSpan(
-                          text: 'Don\'t have an account? ',
-                          style: const TextStyle(color: Colors.black),
-                          children: [
-                            TextSpan(
-                              text: 'Sign up!',
-                              style: const TextStyle(
-                                color: Colors.blue,
-                                decoration: TextDecoration.underline,
-                              ),
-                              recognizer: TapGestureRecognizer()
-                                ..onTap = () async {
-                                  Navigator.pushNamed(context, '/SignUp');
-                                },
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(
-                        height: MediaQuery.of(context).size.height * 0.007,
+                        height: MediaQuery.of(context).size.height * 0.035,
                       ),
                       SelectableText.rich(
                         TextSpan(
